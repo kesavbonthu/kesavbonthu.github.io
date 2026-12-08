@@ -4,7 +4,7 @@ Personal portfolio website built with Next.js, TypeScript, Tailwind CSS, shadcn/
 
 ## Tech Stack
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · Lucide React
+Next.js 16 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · GSAP ScrollTrigger · Lenis · Lucide React
 
 ## Getting Started
 
