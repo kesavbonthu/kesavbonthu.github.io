@@ -54,7 +54,7 @@ export default function Home() {
           </Link>
         </div>
       </Section>
-      <Section id="about" label="Product approach">
+      <Section id="about" label="The Product Value Engine">
         <ApproachLoop />
       </Section>
       <Section id="experience" label="Work Experience">
