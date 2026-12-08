@@ -9,14 +9,14 @@ import ProfessionalJourney from "@/components/home/ProfessionalJourney";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { featuredCaseStudies, projects, type Project } from "@/data/projects";
 
-function Section({ id, label, title, children }: { id: string; label: string; title?: string; children: ReactNode }) {
+function Section({ id, label, subtitle, children }: { id: string; label: string; subtitle: string; children: ReactNode }) {
   return (
     <ScrollScene id={id}>
       <section aria-labelledby={`${id}-heading`} className="home-section">
         <div className="portfolio-container">
           <div className="home-section-heading">
-            <h2 id={`${id}-heading`} className="section-heading">{label}</h2>
-            {title && <p>{title}</p>}
+            <h2 id={`${id}-heading`}>{label}</h2>
+            <p>{subtitle}</p>
           </div>
           {children}
         </div>
@@ -42,13 +42,12 @@ function CompactProject({ project }: { project: Project }) {
 export default function Home() {
   const personalProjects = projects.filter((project) => !project.company);
 
-
   return (
     <CinematicStack>
       <ScrollScene id="top">
         <HeroSection />
       </ScrollScene>
-      <Section id="projects" label="Case studies" title="Platforms, applied AI, and workflow automation">
+      <Section id="projects" label="Case studies" subtitle="Platforms, applied AI, and workflow automation.">
         <div className="work-list">
           {featuredCaseStudies.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
         </div>
@@ -58,13 +57,13 @@ export default function Home() {
           </Link>
         </div>
       </Section>
-      <Section id="about" label="The Product Value Engine">
+      <Section id="about" label="The Product Value Engine" subtitle="Start with the customer. Build for value.">
         <ApproachLoop />
       </Section>
-      <Section id="experience" label="My Professional Journey">
+      <Section id="experience" label="My Professional Journey" subtitle="Always building. Always evolving.">
         <ProfessionalJourney />
       </Section>
-      <Section id="ai-projects" label="Personal projects">
+      <Section id="ai-projects" label="Personal projects" subtitle="Turning ideas into working tools.">
         {personalProjects.map((project) => (
           <div className="independent-list" key={project.slug}>
             <CompactProject project={project} />

@@ -1,26 +1,7 @@
 .journey {
   --journey-accent: #b9d5be;
-  --journey-muted: #aaaeb0;
   --journey-line: #303433;
   color: #f1f3f1;
-}
-
-.intro {
-  margin-bottom: clamp(1.5rem, 4vw, 3rem);
-}
-
-.tagline {
-  font-size: clamp(2rem, 5vw, 4.6rem);
-  font-weight: 520;
-  letter-spacing: -.065em;
-  line-height: 1.02;
-  text-wrap: balance;
-}
-
-.subtitle {
-  margin-top: .85rem;
-  color: var(--journey-muted);
-  font-size: clamp(.95rem, 1.6vw, 1.15rem);
 }
 
 .map {
