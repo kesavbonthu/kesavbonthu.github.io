@@ -1,0 +1,67 @@
+.terminal {
+  margin-top: clamp(1rem, 2.1vw, 1.65rem);
+  padding: .75rem clamp(.7rem, 1.65vw, 1.25rem);
+  border: 1px solid var(--portfolio-border);
+  border-radius: 6px;
+  background: var(--portfolio-panel);
+  color: #c8c8c8;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(.75rem, 1.13vw, .86rem);
+  line-height: 1.65;
+}
+
+.line {
+  min-width: 0;
+  padding-block: .1rem;
+  overflow-wrap: anywhere;
+}
+
+.line:first-child {
+  margin-bottom: .42rem;
+  color: var(--portfolio-muted);
+}
+
+.label { color: #dce7de; }
+.pending { color: transparent; user-select: none; }
+
+.cursor {
+  display: none;
+  position: relative;
+}
+
+.cursor::after {
+  position: absolute;
+  width: .42em;
+  height: .92em;
+  inset: .13em auto auto .11em;
+  border-radius: 1px;
+  background: #a6b8ab;
+  opacity: .64;
+  content: "";
+}
+
+@media (hover: hover) {
+  .line:not(:first-child):hover { color: var(--portfolio-ink); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line { transition: color 220ms ease; }
+
+  .terminal[data-phase="typing"] { animation: terminal-reveal 280ms cubic-bezier(.2,.75,.3,1) both; }
+  .terminal:not([data-phase="waiting"]) .cursor { display: inline; }
+  .terminal[data-phase="complete"] .cursor::after { animation: terminal-blink 780ms step-end 5; }
+
+  @keyframes terminal-reveal {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes terminal-blink {
+    50% { opacity: .16; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Give hydration a moment, then reveal the readable fallback if scripts do not initialize. */
+  .terminal[data-phase="waiting"] { animation: terminal-reveal 280ms 1s both; }
+}
