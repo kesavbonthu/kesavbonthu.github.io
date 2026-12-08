@@ -27,7 +27,7 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
     media.add(motionQuery, () => {
       const scenes = Array.from(stack.querySelectorAll<HTMLElement>(":scope > .scroll-scene"));
       const sheets = scenes.map((scene) => scene.firstElementChild as HTMLElement);
-      const header = document.querySelector<HTMLElement>(".nav-inner");
+      const progressShell = document.querySelector<HTMLElement>(".page-progress-shell");
       const footer = stack.closest("main")?.nextElementSibling as HTMLElement | null;
       const finePointer = window.matchMedia("(pointer: fine)").matches;
       const lenis = finePointer ? new Lenis({
@@ -36,12 +36,11 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
         syncTouch: false,
       }) : null;
       lenis?.on("scroll", ScrollTrigger.update);
-      let headerHeight = 0;
       let refreshFrame = 0;
+      let topInset = 0;
 
       function measure() {
-        headerHeight = header?.offsetHeight ?? 0;
-        stack?.style.setProperty("--scroll-header", `${headerHeight}px`);
+        topInset = progressShell?.getBoundingClientRect().height ?? 0;
         let remainingHeight = footer?.offsetHeight ?? 0;
         for (let index = sheets.length - 1; index >= 0; index--) {
           const height = sheets[index].offsetHeight;
@@ -63,8 +62,8 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: boundary,
-            start: () => boundary === footer ? "top bottom" : `top ${Math.max(headerHeight + 1, Math.min(window.innerHeight, headerHeight + sheet.offsetHeight))}px`,
-            end: () => boundary === footer ? `clamp(top ${headerHeight}px)` : `top ${headerHeight}px`,
+            start: () => boundary === footer ? "top bottom" : `top ${Math.max(topInset + 1, Math.min(window.innerHeight, topInset + sheet.offsetHeight))}px`,
+            end: () => boundary === footer ? `clamp(top ${topInset}px)` : `top ${topInset}px`,
             scrub: true,
           },
         });
@@ -98,8 +97,8 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
         });
       });
       sheets.forEach((sheet) => observer.observe(sheet));
-      if (header) observer.observe(header);
       if (footer) observer.observe(footer);
+      if (progressShell) observer.observe(progressShell);
 
       function revealKeyboardFocus(event: FocusEvent) {
         const target = event.target;
@@ -110,14 +109,14 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
 
         const rect = target.getBoundingClientRect();
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-        if (hit && sheet.contains(hit) && rect.top >= headerHeight) return;
+        if (hit && sheet.contains(hit) && rect.top >= topInset) return;
 
         const sceneTop = window.scrollY + scene.getBoundingClientRect().top;
         const offset = rect.top - sheet.getBoundingClientRect().top;
-        const pinTop = Math.min(headerHeight, window.innerHeight - sheet.offsetHeight);
+        const pinTop = Math.min(topInset, window.innerHeight - sheet.offsetHeight);
         // Keep the following sheet below the focused control, even when this sheet is pinned.
         const beforeOverlap = sheet.offsetHeight - pinTop - offset - rect.height - 12;
-        const top = sceneTop + Math.min(offset - headerHeight - 20, beforeOverlap);
+        const top = sceneTop + Math.min(offset - topInset - 20, beforeOverlap);
         if (lenis) lenis.scrollTo(top, { immediate: true });
         else window.scrollTo({ top, behavior: "instant" });
       }
@@ -130,7 +129,6 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
         cancelAnimationFrame(refreshFrame);
         lenis?.destroy();
         delete stack.dataset.cinematic;
-        stack.style.removeProperty("--scroll-header");
         sheets.forEach((sheet) => sheet.style.removeProperty("--sheet-height"));
         scenes.forEach((scene) => scene.style.removeProperty("--scroll-room"));
       };

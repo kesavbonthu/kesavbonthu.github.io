@@ -1,7 +1,7 @@
 import { Geist } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
+import ScrollProgress from "@/components/layout/ScrollProgress";
 import Footer from "@/components/layout/Footer";
 import { profile } from "@/data/profile";
 
@@ -44,7 +44,7 @@ export default function RootLayout({
     <html lang="en" className={geist.variable}>
       <body className="portfolio-shell min-h-screen flex flex-col antialiased font-sans">
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <Navbar />
+        <ScrollProgress />
         <main id="main-content" className="flex-1">{children}</main>
         <Footer />
       </body>
