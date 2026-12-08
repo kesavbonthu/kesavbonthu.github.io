@@ -4,8 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import HeroSection from "@/components/home/HeroSection";
 import ApproachLoop from "@/components/home/ApproachLoop";
 import InboxPreview from "@/components/home/InboxPreview";
-import ExperienceCard from "@/components/experience/ExperienceCard";
-import { experiences } from "@/data/experience";
+import ProfessionalJourney from "@/components/home/ProfessionalJourney";
 import ProjectCard from "@/components/projects/ProjectCard";
 import { featuredCaseStudies, projects, type Project } from "@/data/projects";
 
@@ -57,8 +56,8 @@ export default function Home() {
       <Section id="about" label="The Product Value Engine">
         <ApproachLoop />
       </Section>
-      <Section id="experience" label="Work Experience">
-        {experiences.map((experience) => <ExperienceCard key={`${experience.company}-${experience.role}`} exp={experience} />)}
+      <Section id="experience" label="My Professional Journey">
+        <ProfessionalJourney />
       </Section>
       <Section id="ai-projects" label="Personal projects">
         {personalProjects.map((project) => (
