@@ -15,7 +15,7 @@ export const experiences: Experience[] = [
   {
     company: "Citigroup",
     role: "Product Manager, Markets",
-    period: "Jan 2023 – Jul 2024",
+    period: "2023 – 2024",
     summary: "Drove product vision, roadmap, and delivery across teams. Aligned stakeholders and led automation initiatives to improve adoption, sales workflows, reporting visibility, and release efficiency.",
   },
   {

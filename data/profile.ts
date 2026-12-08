@@ -7,6 +7,6 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kesav-bonthu/",
   github: "https://github.com/kesavbonthu",
   summary:
-    "Product Manager and MBA graduate with 6+ years of experience across product management and software engineering in financial services, healthcare AI, and enterprise platforms. Proven track record of launching 0-to-1 products, scaling automation, analytics, and developer platforms, and driving cross-functional alignment to accelerate business growth, operational efficiency, and customer adoption.",
+    "Product Manager and MBA graduate with 6+ years in product and software engineering across financial services, healthcare AI, and enterprise platforms. I lead cross-functional teams to launch 0-to-1 products and scale analytics, automation, and developer tools that drive growth, efficiency, and adoption.",
   interests: ["Running", "Cooking", "Hiking", "Photography"],
 };

@@ -273,7 +273,7 @@ header a:hover { background-color: var(--portfolio-accent-soft); }
 /* Shared visual system: surfaces, navigation, and interactive states. */
 body { font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif; }
 button { cursor: pointer; }
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--portfolio-glass); backdrop-filter: blur(20px); border-bottom: 1px solid var(--portfolio-border); }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--portfolio-glass); backdrop-filter: blur(20px); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 15px; font-weight: 650; letter-spacing: -.025em; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--portfolio-accent); color: var(--portfolio-paper); border-radius: 11px; font-size: 19px; }
@@ -283,9 +283,9 @@ button { cursor: pointer; }
 .nav-actions { display: flex; gap: 8px; }
 .theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--portfolio-border); border-radius: 12px; background: var(--portfolio-panel); color: var(--portfolio-ink); }
 .theme-toggle:hover { border-color: var(--portfolio-accent); }
-.mobile-nav { padding: 12px 24px 20px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--portfolio-border); }
+.mobile-nav { padding: 12px 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mobile-nav a { min-height: 44px; display: flex; align-items: center; }
-.skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; background: var(--portfolio-panel); padding: 12px; border-radius: 8px; }
+.skip-link { position: fixed; top: -100px; inset-inline-start: var(--portfolio-gutter); z-index: 100; background: var(--portfolio-panel); padding: 12px; border-radius: 8px; }
 .skip-link:focus { top: 12px; }
 .hero-section { background: var(--portfolio-paper); }
 .hero-ambient { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 88% 18%, rgba(13,98,88,.12), transparent 30%), linear-gradient(135deg, transparent 55%, rgba(159,98,56,.07)); }
@@ -374,7 +374,7 @@ button { cursor: pointer; }
 }
 
 :root {
-  --portfolio-gutter: clamp(1rem, 4vw, 5rem);
+  --portfolio-gutter: clamp(1.25rem, 6vw, 8rem);
 }
 
 .portfolio-container, .nav-inner, .mobile-nav {
@@ -384,8 +384,7 @@ button { cursor: pointer; }
 
 ::selection { background: var(--portfolio-accent-soft); color: var(--portfolio-deep); }
 .site-header { background: var(--portfolio-paper); backdrop-filter: none; }
-.nav-inner { min-height: 64px; }
-.mobile-nav { padding-inline: 0; }
+.nav-inner { min-height: 65px; border-bottom: 1px solid var(--portfolio-border); }
 .desktop-nav a, .mobile-nav a { font-size: .875rem; }
 @media (min-width: 56rem) {
   .desktop-nav { display: flex; gap: .75rem; }
@@ -398,7 +397,6 @@ button { cursor: pointer; }
 .hero-content { animation: introduction-in .45s cubic-bezier(.2,.75,.3,1) both; }
 @keyframes introduction-in { from { transform: translateY(7px); } to { transform: translateY(0); } }
 .hero-main {
-  --portfolio-gutter: clamp(1rem, 2vw, 2rem);
   display: grid;
   gap: clamp(1rem, 2vw, 2rem);
 }
@@ -442,9 +440,45 @@ button { cursor: pointer; }
 .brand-mark { border-radius: 3px; }
 .desktop-nav a, .mobile-nav a { border-radius: 4px; }
 
-.home-section { padding-block: clamp(2.25rem, 5vw, 4.5rem); border-top: 1px solid var(--portfolio-border); }
+.home-section > .portfolio-container { padding-block: clamp(2.25rem, 5vw, 4.5rem); border-top: 1px solid var(--portfolio-border); }
 .home-section-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1.5rem; }
 .home-section-heading > p { color: var(--portfolio-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .hero-section { view-timeline-name: --hero-exit; }
+    .hero-content {
+      animation: introduction-in .45s cubic-bezier(.2,.75,.3,1) both, hero-handoff linear both;
+      animation-timeline: auto, --hero-exit;
+      animation-range: normal, exit-crossing 0% exit-crossing 100%;
+    }
+    .home-section {
+      position: relative;
+      background: var(--portfolio-paper);
+    }
+    .home-section-heading {
+      animation: section-heading-in cubic-bezier(.2,.7,.3,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .case-study > section {
+      animation: section-heading-in cubic-bezier(.2,.7,.3,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .case-study > section:focus-within { animation: none; }
+
+    @keyframes hero-handoff {
+      from { translate: 0; opacity: 1; }
+      to { translate: 0 clamp(2rem, 10svh, 6rem); opacity: .45; }
+    }
+    @keyframes section-heading-in {
+      from { translate: 0 .875rem; opacity: .75; }
+      to { translate: 0; opacity: 1; }
+    }
+  }
+}
+
 .work-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; border: 1px solid var(--portfolio-border); background: var(--portfolio-border); }
 .work-entry {
   display: grid;
@@ -602,7 +636,8 @@ button { cursor: pointer; }
 .education-grid { display: grid; gap: 1.5rem 2rem; }
 .education-grid article { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: start; gap: .875rem; border-top: 1px solid var(--portfolio-border); padding-top: 1rem; }
 .education-logo { width: 3.5rem; height: 3.5rem; object-fit: contain; filter: grayscale(1) contrast(1.2); }
-.resume-footer { border-top: 1px solid var(--portfolio-border); padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+.resume-footer { padding-bottom: clamp(2.25rem, 5vw, 4.5rem); }
+.resume-footer #education { padding-top: clamp(2.25rem, 5vw, 4.5rem); border-top: 1px solid var(--portfolio-border); }
 .education-grid { margin-top: 1.5rem; }
 .education-grid h3 { font-size: 1.05rem; font-weight: 650; }
 .education-grid p { margin-top: .4rem; color: var(--portfolio-muted); }
