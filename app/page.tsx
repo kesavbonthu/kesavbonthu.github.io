@@ -5,9 +5,9 @@ import HeroSection from "@/components/home/HeroSection";
 import ApproachLoop from "@/components/home/ApproachLoop";
 import InboxPreview from "@/components/home/InboxPreview";
 import ExperienceCard from "@/components/experience/ExperienceCard";
-import ProjectCard from "@/components/projects/ProjectCard";
 import { experiences } from "@/data/experience";
-import { projects, type Project } from "@/data/projects";
+import ProjectCard from "@/components/projects/ProjectCard";
+import { featuredCaseStudies, projects, type Project } from "@/data/projects";
 
 function Section({ id, label, title, children }: { id: string; label: string; title?: string; children: ReactNode }) {
   return (
@@ -38,7 +38,6 @@ function CompactProject({ project }: { project: Project }) {
 }
 
 export default function Home() {
-  const featured = projects.filter((project) => project.company);
   const personalProjects = projects.filter((project) => !project.company);
 
 
@@ -47,7 +46,12 @@ export default function Home() {
       <HeroSection />
       <Section id="projects" label="Case studies" title="Platforms, applied AI, and workflow automation">
         <div className="work-list">
-          {featured.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
+          {featuredCaseStudies.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
+        </div>
+        <div className="mt-6 flex justify-end">
+          <Link href="/projects/" className="hero-action hero-action-secondary">
+            More projects <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
       </Section>
       <Section id="about" label="Product approach">
@@ -64,7 +68,6 @@ export default function Home() {
           </div>
         ))}
       </Section>
-
     </>
   );
 }

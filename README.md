@@ -4,7 +4,7 @@ Personal portfolio website built with Next.js, TypeScript, Tailwind CSS, shadcn/
 
 ## Tech Stack
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · Lucide React
+Next.js 16 (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Framer Motion · Lucide React
 
 ## Getting Started
 
@@ -39,8 +39,8 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Production releases
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open a separate pull request for each major feature. Describe its scope and verification so it can be reviewed and reverted independently. Merge through GitHub rather than pushing directly to the production branch.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The production site at https://kesavbonthu.github.io/ is deployed from `master` in `kesavbonthu/kesavbonthu.github.io`. Merging into that branch triggers the Deploy portfolio to GitHub Pages workflow.
