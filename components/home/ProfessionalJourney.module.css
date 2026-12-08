@@ -1,0 +1,145 @@
+.journey {
+  --journey-accent: #b9d5be;
+  --journey-muted: #aaaeb0;
+  --journey-line: #303433;
+  color: #f1f3f1;
+}
+
+.intro {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.tagline {
+  font-size: clamp(2rem, 5vw, 4.6rem);
+  font-weight: 520;
+  letter-spacing: -.065em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin-top: .85rem;
+  color: var(--journey-muted);
+  font-size: clamp(.95rem, 1.6vw, 1.15rem);
+}
+
+.map {
+  position: relative;
+}
+
+.terrain {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.track,
+.progress,
+.contours {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.track { stroke: #5b645e; stroke-width: 2; }
+.progress { stroke: var(--journey-accent); stroke-width: 3; }
+.contours { stroke: #536159; opacity: .25; stroke-width: 1; }
+
+.marker .dot {
+  fill: #1d211f;
+  stroke: #79817c;
+  stroke-width: 1.7;
+}
+
+.marker .halo,
+.marker .check { opacity: 0; }
+.marker .halo { fill: var(--journey-accent); }
+.marker .check { fill: none; stroke: var(--journey-accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.marker[data-state="active"] .dot { fill: var(--journey-accent); stroke: var(--journey-accent); }
+.marker[data-state="active"] .halo { opacity: .22; }
+.marker[data-state="complete"] .dot { stroke: var(--journey-accent); }
+.marker[data-state="complete"] .check { opacity: 1; }
+
+.hiker {
+  fill: #131915;
+  stroke: var(--journey-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.backpack { fill: #647b68; }
+
+.milestone {
+  position: absolute;
+  transform: translate(-50%, -15px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 16%;
+  min-height: 54px;
+  padding: 29px 1px 6px;
+  border-radius: 4px;
+  color: #e6e8e6;
+  cursor: pointer;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.milestone[data-state="future"] { color: #a4aaa6; }
+.milestone[data-state="active"] { color: var(--journey-accent); }
+
+.milestone:focus-visible {
+  outline: 2px solid var(--journey-accent);
+  outline-offset: 2px;
+}
+
+.organization {
+  font-size: clamp(.72rem, 1.1vw, .92rem);
+  font-weight: 640;
+}
+
+.role {
+  font-size: clamp(.64rem, .87vw, .78rem);
+  font-weight: 460;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .milestone { transition: color 220ms ease; }
+  .dot { transition: fill 220ms ease, stroke 220ms ease; }
+  .halo,
+  .check { transition: opacity 220ms ease; }
+}
+
+@media (max-width: 1020px) {
+  .organization { font-size: .88rem; }
+  .role { font-size: .73rem; }
+}
+
+@media (max-width: 560px) {
+  .milestones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .15rem .55rem;
+    margin-top: -.25rem;
+  }
+
+  .milestone {
+    position: static;
+    transform: none;
+    width: auto;
+    min-height: 58px;
+    align-items: flex-start;
+    justify-content: center;
+    border-radius: 0;
+    border-top: 1px solid var(--journey-line);
+    padding: .45rem .1rem;
+    text-align: left;
+  }
+
+  .milestone[data-state="active"] { border-top-color: var(--journey-accent); }
+  .organization { font-size: .79rem; }
+  .role { font-size: .68rem; }
+  .hiker { transform: scale(1.35); }
+}
