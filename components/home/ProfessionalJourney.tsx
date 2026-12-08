@@ -66,14 +66,53 @@ function distanceAtX(path: SVGPathElement, x: number, length: number) {
 export default function ProfessionalJourney() {
   const id = useId();
   const [selected, setSelected] = useState(0);
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [manual, setManual] = useState(false);
   const [focused, setFocused] = useState<number | null>(null);
-  const active = hovered ?? focused ?? selected;
+  const active = focused ?? selected;
+  const map = useRef<HTMLDivElement>(null);
   const path = useRef<SVGPathElement>(null);
   const progress = useRef<SVGPathElement>(null);
   const hiker = useRef<SVGGElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const distance = useRef(0);
+
+  useEffect(() => {
+    const element = map.current;
+    if (!element || manual) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const last = milestones.length - 1;
+    let inView = false;
+    let index = 0;
+    let timer: number | undefined;
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!inView || document.hidden || motion.matches || index >= last) return;
+
+      const delay = index === 0 ? 250 : 1000;
+      timer = window.setTimeout(() => {
+        index += 1;
+        setSelected(index);
+        schedule();
+      }, delay);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.35;
+      schedule();
+    }, { threshold: 0.35 });
+    observer.observe(element);
+    motion.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [manual]);
 
   useEffect(() => {
     const line = path.current;
@@ -131,7 +170,6 @@ export default function ProfessionalJourney() {
 
     if (next === undefined) return;
     event.preventDefault();
-    setHovered(null);
     buttons.current[next]?.focus();
   }
 
@@ -142,11 +180,7 @@ export default function ProfessionalJourney() {
 
   return (
     <div className={styles.journey}>
-      <div className={styles.intro}>
-        <p className={styles.tagline}>Always building. Always evolving.</p>
-        <p className={styles.subtitle}>From engineering systems to building intelligent products.</p>
-      </div>
-      <div className={styles.map} onPointerLeave={() => setHovered(null)}>
+      <div ref={map} className={styles.map}>
         <svg className={styles.terrain} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
           <defs>
             <linearGradient id={`${id}-hill`} x2="0" y2="1">
@@ -186,15 +220,17 @@ export default function ProfessionalJourney() {
               data-state={stateAt(index)}
               aria-label={`${index + 1}. ${title}`}
               aria-pressed={selected === index}
-              onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(index); }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(":focus-visible")) {
-                  setHovered(null);
+                  setManual(true);
                   setFocused(index);
                 }
               }}
               onBlur={() => setFocused(null)}
-              onClick={() => setSelected(index)}
+              onClick={() => {
+                setManual(true);
+                setSelected(index);
+              }}
               onKeyDown={(event) => moveFocus(event, index)}
             >
               <span className={styles.organization}>{organization}</span>
