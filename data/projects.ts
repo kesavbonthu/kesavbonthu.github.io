@@ -296,4 +296,14 @@ export const projects: Project[] = [
   },
 ];
 
+export const featuredCaseStudySlugs = new Set([
+  "citi-trading-platform",
+  "endomd-ai-triage",
+  "automated-ci-cd-pipeline",
+  "dynamic-revenue-dashboard",
+  "testing-automation",
+]);
+
+export const featuredCaseStudies = projects.filter(({ slug }) => featuredCaseStudySlugs.has(slug));
+export const moreCaseStudies = projects.filter(({ caseStudy, slug }) => caseStudy && !featuredCaseStudySlugs.has(slug));
 export const categories = ["All", ...new Set(projects.flatMap(({ tags }) => tags))];

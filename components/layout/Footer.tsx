@@ -14,7 +14,7 @@ export default function Footer() {
             <div>
               <h3>Foster School of Business, University of Washington</h3>
               <p>MBA · Dean’s Merit Scholar</p>
-              <p>June 2026 · Washington</p>
+              <p>August 2024 – June 2026 · Washington</p>
             </div>
           </article>
           <article>
@@ -22,7 +22,7 @@ export default function Footer() {
             <div>
               <h3>Indian Institute of Technology Madras</h3>
               <p>BTech in Mechanical Engineering · Minor in Operations Research</p>
-              <p>May 2018 · India</p>
+              <p>June 2014 – May 2018 · India</p>
             </div>
           </article>
         </div>

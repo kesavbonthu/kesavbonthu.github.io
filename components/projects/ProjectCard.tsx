@@ -5,13 +5,14 @@ import { ArrowUpRight } from "lucide-react";
 interface ProjectCardProps {
   project: Project;
   featured?: boolean;
+  heading?: "h2" | "h3";
 }
 
-export default function ProjectCard({ project, featured = false }: ProjectCardProps) {
+export default function ProjectCard({ project, featured = false, heading: Heading = "h3" }: ProjectCardProps) {
   return (
     <Link href={`/projects/${project.slug}/`} className={featured ? "work-entry work-entry-featured" : "work-entry"}>
       <div className="work-entry-copy">
-        <h3>{project.title}</h3>
+        <Heading className="work-entry-title">{project.title}</Heading>
         {project.company && <p className="work-company">{project.company}</p>}
         <p className="work-summary">{project.summary}</p>
         <ul className="work-tags" aria-label="Topics">

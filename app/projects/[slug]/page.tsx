@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
+import { featuredCaseStudySlugs, projects } from "@/data/projects";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -23,12 +23,17 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   const { caseStudy } = project;
+  const backLink = !project.company
+    ? { href: "/#ai-projects", label: "Personal projects" }
+    : featuredCaseStudySlugs.has(slug)
+      ? { href: "/#projects", label: "Case studies" }
+      : { href: "/projects/", label: "More projects" };
 
   return (
     <article className="portfolio-container case-study">
-      <Link href={project.company ? "/#projects" : "/#ai-projects"} className="case-back">
+      <Link href={backLink.href} className="case-back">
         <ArrowLeft size={16} aria-hidden="true" />
-        {project.company ? "Case studies" : "Personal projects"}
+        {backLink.label}
       </Link>
       <header>
         {project.company && <p className="work-company">{project.company}</p>}
