@@ -55,7 +55,7 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
       stack.dataset.cinematic = "ready";
 
       sheets.forEach((sheet, index) => {
-        const incoming = sheets[index + 1];
+        const incoming = sheets[index + 1] ?? footer;
         const boundary = scenes[index + 1] ?? footer;
         if (!boundary) return;
 
@@ -63,8 +63,8 @@ export default function CinematicStack({ children }: { children: ReactNode }) {
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: boundary,
-            start: () => `top ${Math.max(headerHeight + 1, Math.min(window.innerHeight, headerHeight + sheet.offsetHeight))}px`,
-            end: () => `top ${headerHeight}px`,
+            start: () => boundary === footer ? "top bottom" : `top ${Math.max(headerHeight + 1, Math.min(window.innerHeight, headerHeight + sheet.offsetHeight))}px`,
+            end: () => boundary === footer ? `clamp(top ${headerHeight}px)` : `top ${headerHeight}px`,
             scrub: true,
           },
         });

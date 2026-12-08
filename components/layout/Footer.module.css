@@ -1,0 +1,188 @@
+.footer {
+  --closing-ink: #f5f5f5;
+  --closing-muted: #a3a3a3;
+  --closing-rule: #303030;
+  overflow: clip;
+  background: var(--portfolio-paper);
+  color: var(--closing-ink);
+}
+
+.container { border-top: 1px solid var(--closing-rule); }
+
+.split {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.25rem, 4vw, 3rem) 1rem;
+}
+
+.educationHeading {
+  margin-bottom: .8rem;
+  font-size: clamp(1.45rem, 2.25vw, 2rem);
+  font-weight: 570;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.entries { display: grid; gap: .55rem; }
+.entry { --campus-accent: #b6a1db; }
+.entry[data-school="iitm"] { --campus-accent: #d7b679; }
+.entry + .entry { border-top: 1px solid var(--closing-rule); padding-top: .55rem; }
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--portfolio-panel);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: grayscale(1) brightness(.87);
+}
+
+.entry[data-school="iitm"] .photo img { object-position: center 34%; }
+
+.academicDetails {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: .7rem;
+  align-items: center;
+  margin-top: .55rem;
+}
+
+.logo { width: 44px; height: 44px; object-fit: contain; filter: brightness(.87); }
+.academicDetails h3 { color: #ddd; font-size: .92rem; font-weight: 640; line-height: 1.25; }
+.academicDetails p { margin-top: .18rem; color: var(--closing-muted); font-size: .8rem; line-height: 1.3; }
+.academicDetails .meta { font-size: .75rem; }
+.entry:has(.photo:is(:focus-visible, [aria-pressed="true"])) .photo img { filter: none; transform: scale(1.03); }
+.entry:has(.photo:is(:focus-visible, [aria-pressed="true"])) h3 { color: var(--campus-accent); }
+.entry:has(.photo:is(:focus-visible, [aria-pressed="true"])) .logo { filter: brightness(1.12); }
+
+@media (hover: hover) {
+  .entry:hover .photo img { filter: none; transform: scale(1.03); }
+  .entry:hover h3 { color: var(--campus-accent); }
+  .entry:hover .logo { filter: brightness(1.12); }
+}
+
+.contact { align-self: center; container-type: inline-size; }
+.availability {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--closing-muted);
+  font-size: .68rem;
+  font-weight: 620;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.availability::before {
+  width: .44rem;
+  height: .44rem;
+  border-radius: 50%;
+  background: #83ae94;
+  content: "";
+}
+
+.headline {
+  margin-top: .85rem;
+  font-size: clamp(1.6rem, 9.5cqi, 3.6rem);
+  font-weight: 560;
+  line-height: 1.03;
+  letter-spacing: -.05em;
+}
+
+.headline span { display: block; }
+.headline span + span { color: var(--closing-muted); }
+.supporting { margin-top: .95rem; color: var(--closing-muted); font-size: .95rem; }
+.actions, .socials { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+.actions { gap: .6rem 1rem; margin-top: 1.2rem; }
+.cta { border-radius: 4px; }
+.socials a { display: grid; place-items: center; width: 44px; height: 44px; color: #ccc; border-radius: 4px; }
+.socials a:is(:hover, :focus-visible) { color: var(--closing-ink); background: var(--portfolio-accent-soft); }
+.linkedin { border-radius: 2px; background: currentColor; display: grid; place-items: center; width: 17px; height: 17px; font-size: 0; }
+.linkedin::after { content: "in"; color: var(--portfolio-paper); font-size: .72rem; font-weight: 750; }
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--closing-muted);
+  font-size: .83rem;
+}
+
+.textLink span {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+}
+
+.textLink:is(:hover, :focus-visible) { color: var(--closing-ink); }
+.textLink:is(:hover, :focus-visible) span { background-size: 100% 1px; }
+.contact > .textLink { margin-top: .25rem; }
+.end, .copyright, .location { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; }
+.end { justify-content: space-between; border-top: 1px solid var(--closing-rule); padding-block: .2rem; color: var(--closing-muted); font-size: .78rem; }
+.location { gap: 0 .55rem; }
+.credits summary { display: flex; align-items: center; cursor: pointer; min-height: 44px; }
+.credits summary:is(:hover, :focus-visible), .credits a { text-decoration: underline; text-underline-offset: .2em; color: var(--closing-ink); }
+.credits div { padding-bottom: .6rem; line-height: 1.65; }
+.credits[open] { flex-basis: 100%; }
+
+.footer :is(a, button, summary):focus-visible { outline: 2px solid var(--closing-ink); outline-offset: 3px; }
+
+@media (min-width: 48rem) {
+  .split { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+}
+
+@media (min-width: 64rem) {
+  .photo { aspect-ratio: 5.4 / 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo img { transition: filter 350ms ease, transform 350ms ease; }
+  .logo { transition: filter 300ms ease; }
+  .academicDetails h3, .textLink, .socials a { transition: color 250ms ease, background-color 250ms ease; }
+  .textLink span { transition: background-size 280ms ease; }
+  .cta svg, .textLink svg { transition: transform 280ms ease; }
+  .cta:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  .textLink:is(:hover, :focus-visible) svg { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .educationHeading, .academicDetails, .headline span, .actions, .end {
+      animation: closing-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+
+    .photo {
+      animation: campus-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 88%;
+    }
+
+    .photo:focus-visible, .entry:focus-within .academicDetails, .actions:focus-within, .end:focus-within {
+      animation: none;
+    }
+
+    @keyframes closing-arrival {
+      from { opacity: .55; translate: 0 7px; }
+      to { opacity: 1; translate: 0; }
+    }
+
+    @keyframes campus-reveal {
+      from { clip-path: inset(0 0 22% 0 round 5px); }
+      to { clip-path: inset(0 0 0 0 round 5px); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry .photo img { transform: none !important; }
+}
