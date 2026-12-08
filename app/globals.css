@@ -227,7 +227,7 @@
   }
 }
 
-section[id] { scroll-margin-top: 5.5rem; }
+section[id], .scroll-scene[id] { scroll-margin-top: 5.5rem; }
 
 .rolling-word {
   display: inline-block;
@@ -428,21 +428,6 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
-    .hero-section { view-timeline-name: --hero-exit; }
-    .hero-content {
-      animation: introduction-in .45s cubic-bezier(.2,.75,.3,1) both, hero-handoff linear both;
-      animation-timeline: auto, --hero-exit;
-      animation-range: normal, exit-crossing 0% exit-crossing 100%;
-    }
-    .home-section {
-      position: relative;
-      background: var(--portfolio-paper);
-    }
-    .home-section-heading {
-      animation: section-heading-in cubic-bezier(.2,.7,.3,1) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
     .case-study > section {
       animation: section-heading-in cubic-bezier(.2,.7,.3,1) both;
       animation-timeline: view();
@@ -450,10 +435,6 @@ button { cursor: pointer; }
     }
     .case-study > section:focus-within { animation: none; }
 
-    @keyframes hero-handoff {
-      from { translate: 0; opacity: 1; }
-      to { translate: 0 clamp(2rem, 10svh, 6rem); opacity: .45; }
-    }
     @keyframes section-heading-in {
       from { translate: 0 .875rem; opacity: .75; }
       to { translate: 0; opacity: 1; }
@@ -507,7 +488,7 @@ button { cursor: pointer; }
   align-items: center;
   gap: .5rem clamp(1.5rem, 5vw, 5rem);
 }
-.home-section#about > .portfolio-container { border-top: 0; }
+#about .home-section > .portfolio-container { border-top: 0; }
 .value-engine [data-group="Strategy"] { --value-accent: var(--value-strategy); }
 .value-engine [data-group="Execution"] { --value-accent: var(--value-execution); }
 .value-engine [data-group="Growth"] { --value-accent: var(--value-growth); }
@@ -752,4 +733,60 @@ button { cursor: pointer; }
   font: 600 .78rem/1.3 var(--font-geist-mono, ui-monospace), monospace;
   letter-spacing: .16em;
   text-transform: uppercase;
+}
+
+/* Keep hash navigation synchronous while ScrollTrigger measures section positions. */
+html:has(.cinematic-stack) { scroll-behavior: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic-stack[data-cinematic="ready"] {
+    --scroll-runway: max(0px, calc(100dvh - var(--scroll-header)));
+    isolation: isolate;
+  }
+
+  [data-cinematic="ready"] > .scroll-scene {
+    position: relative;
+    isolation: isolate;
+    /* Let the sticky sheet linger without adding space to the document. */
+    --scene-runway: min(var(--scroll-runway), var(--scroll-room));
+    margin-bottom: calc(-1 * var(--scene-runway));
+  }
+
+  [data-cinematic="ready"] > .scroll-scene::after {
+    display: block;
+    height: var(--scene-runway);
+    pointer-events: none;
+    content: "";
+  }
+
+  [data-cinematic="ready"] .scroll-sheet {
+    position: sticky;
+    top: min(var(--scroll-header), calc(100dvh - var(--sheet-height, 100dvh)));
+    background: var(--portfolio-paper);
+  }
+
+  [data-cinematic="ready"] .scroll-sheet > section {
+    position: relative;
+  }
+
+  [data-cinematic="ready"] .scroll-sheet :is(.hero-content, .home-section > .portfolio-container) {
+    opacity: var(--sheet-dim, 1);
+    scale: var(--sheet-scale, 1);
+    translate: 0 calc(var(--sheet-entry, 0px) + var(--sheet-drift, 0px));
+    transform-origin: center bottom;
+  }
+
+  [data-cinematic="ready"] .scroll-scene + .scroll-scene .scroll-sheet::before {
+    position: absolute;
+    inset: -22px 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 46%) 22px, transparent 23px);
+    opacity: var(--sheet-seam, 0);
+    pointer-events: none;
+    content: "";
+  }
+
+  main:has(.cinematic-stack[data-cinematic="ready"]) + .resume-footer {
+    position: relative;
+    z-index: 1;
+  }
 }

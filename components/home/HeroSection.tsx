@@ -1,12 +1,11 @@
 import { ArrowDownRight, Download } from "lucide-react";
-import Link from "next/link";
 import { profile } from "@/data/profile";
 import { assetPath } from "@/lib/asset-path";
 import RotatingRole from "./RotatingRole";
 
 export default function HeroSection() {
   return (
-    <section id="top" className="hero-section">
+    <section className="hero-section">
       <div className="hero-content">
           <div className="portfolio-container hero-main">
             <div className="hero-identity">
@@ -34,7 +33,7 @@ export default function HeroSection() {
             </div>
 
             <div className="hero-actions">
-              <Link href="/#projects" className="hero-action hero-action-primary">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></Link>
+              <a href="#projects" className="hero-action hero-action-primary">Explore my work <ArrowDownRight size={17} aria-hidden="true" /></a>
               <a
                 href={assetPath("/Kesav-Bonthu-Resume.pdf")}
                 className="hero-action hero-action-secondary"

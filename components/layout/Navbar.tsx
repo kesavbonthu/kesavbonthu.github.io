@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { MapPin, Menu, X } from "lucide-react";
+import { assetPath } from "@/lib/asset-path";
 import { profile } from "@/data/profile";
 
 const navLinks = [
@@ -22,6 +22,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const pathname = usePathname();
+  const sectionHref = (hash: string) => pathname === "/" ? hash : assetPath(`/${hash}`);
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -38,9 +39,9 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <nav className="nav-inner" aria-label="Main navigation">
-        <Link href="/#top" className="brand" onClick={() => setOpen(false)}><span className="brand-mark" aria-hidden="true">K.</span><span>Kesav Bonthu</span></Link>
+        <a href={sectionHref("#top")} className="brand" onClick={() => setOpen(false)}><span className="brand-mark" aria-hidden="true">K.</span><span>Kesav Bonthu</span></a>
         <ul className="desktop-nav">
-          {navLinks.map((link) => <li key={link.href}><Link href={`/${link.href}`} aria-current={active === link.href ? "location" : undefined}>{link.label}</Link></li>)}
+          {navLinks.map((link) => <li key={link.href}><a href={sectionHref(link.href)} aria-current={active === link.href ? "location" : undefined}>{link.label}</a></li>)}
           <li><NavLocation /></li>
         </ul>
         <div className="nav-actions">
@@ -50,7 +51,7 @@ export default function Navbar() {
         </div>
       </nav>
       {open && <div id="mobile-navigation" className="mobile-nav xl:hidden">
-        {navLinks.map((link) => <Link key={link.href} href={`/${link.href}`} aria-current={active === link.href ? "location" : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}
+        {navLinks.map((link) => <a key={link.href} href={sectionHref(link.href)} aria-current={active === link.href ? "location" : undefined} onClick={() => setOpen(false)}>{link.label}</a>)}
         <NavLocation />
       </div>}
     </header>

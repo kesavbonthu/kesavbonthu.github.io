@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import CinematicStack, { ScrollScene } from "@/components/home/CinematicStack";
 import HeroSection from "@/components/home/HeroSection";
 import ApproachLoop from "@/components/home/ApproachLoop";
 import InboxPreview from "@/components/home/InboxPreview";
@@ -10,15 +11,17 @@ import { featuredCaseStudies, projects, type Project } from "@/data/projects";
 
 function Section({ id, label, title, children }: { id: string; label: string; title?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="home-section">
-      <div className="portfolio-container">
-        <div className="home-section-heading">
-          <h2 id={`${id}-heading`} className="section-heading">{label}</h2>
-          {title && <p>{title}</p>}
+    <ScrollScene id={id}>
+      <section aria-labelledby={`${id}-heading`} className="home-section">
+        <div className="portfolio-container">
+          <div className="home-section-heading">
+            <h2 id={`${id}-heading`} className="section-heading">{label}</h2>
+            {title && <p>{title}</p>}
+          </div>
+          {children}
         </div>
-        {children}
-      </div>
-    </section>
+      </section>
+    </ScrollScene>
   );
 }
 
@@ -41,8 +44,10 @@ export default function Home() {
 
 
   return (
-    <>
-      <HeroSection />
+    <CinematicStack>
+      <ScrollScene id="top">
+        <HeroSection />
+      </ScrollScene>
       <Section id="projects" label="Case studies" title="Platforms, applied AI, and workflow automation">
         <div className="work-list">
           {featuredCaseStudies.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
@@ -67,6 +72,6 @@ export default function Home() {
           </div>
         ))}
       </Section>
-    </>
+    </CinematicStack>
   );
 }
