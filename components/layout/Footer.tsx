@@ -3,6 +3,7 @@ import Image from "next/image";
 import { assetPath } from "@/lib/asset-path";
 import { profile } from "@/data/profile";
 import CampusPhoto from "./CampusPhoto";
+import PageVisits from "./PageVisits";
 import styles from "./Footer.module.css";
 
 const education = [
@@ -100,6 +101,7 @@ export default function Footer() {
               </div>
             </details>
           </div>
+          <PageVisits />
           <div className={styles.location}>
             <span>{profile.location}</span>
             <span aria-hidden="true">·</span>
