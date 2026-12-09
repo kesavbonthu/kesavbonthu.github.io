@@ -1,0 +1,50 @@
+[
+  {
+    "id": "profile",
+    "title": "Portfolio profile",
+    "href": "/#top",
+    "facts": [
+      "Kesav Bonthu is a Product Manager and MBA graduate based in Seattle, WA, with 6+ years across product management and software engineering.",
+      "His documented domains are enterprise platforms, financial services and healthcare AI. The portfolio lists Product Manager at UW as his current role but provides no team, projects, start date, or outcomes for that role."
+    ]
+  },
+  {
+    "id": "education",
+    "title": "Academic Foundations",
+    "href": "/#education",
+    "facts": [
+      "University of Washington Foster School of Business MBA, August 2024 to June 2026, Dean’s Merit Scholar.",
+      "IIT Madras B.Tech in Mechanical Engineering with a Minor in Operations Research, June 2014 to May 2018."
+    ]
+  },
+  {
+    "id": "resume",
+    "title": "Download résumé",
+    "href": "/Kesav-Bonthu-Resume.pdf",
+    "facts": [
+      "A public résumé is available. The case studies document engineering contributions involving CI/CD, GraphQL, service modularization, browser test automation, and containerized settlement services.",
+      "The résumé lists Software Engineer I, Markets from August 2018 to August 2020 and Software Engineer II, Markets from August 2020 to January 2023. His Citi Product Manager, Markets dates are January 2023 to July 2024.",
+      "The résumé lists Python, SQL, Java, JavaScript, React, GraphQL, API design, system design, RAG, generative AI, and model evaluation among his skills. Use the case studies to distinguish listed skills from project-level evidence.",
+      "The résumé reports $300K in annual operational capacity from testing automation. This is capacity, not revenue."
+    ]
+  },
+  {
+    "id": "approach",
+    "title": "Product Value Engine",
+    "href": "/#about",
+    "facts": [
+      "Kesav’s published approach cycles through Explore, Envision, Prioritize, Design, Execute, Validate, Scale, and Evolve.",
+      "He works backwards from the customer problem, prioritizes based on value and feasibility, aligns partners, delivers in phases, evaluates outcomes, and follows adoption.",
+      "The Product Value Engine frames value as the intersection of customer needs, business objectives, and technology."
+    ]
+  },
+  {
+    "id": "contact",
+    "title": "Contact Kesav",
+    "href": "/#contact",
+    "facts": [
+      "Public professional email: kesavb@uw.edu.",
+      "Public LinkedIn: https://www.linkedin.com/in/kesav-bonthu/."
+    ]
+  }
+]

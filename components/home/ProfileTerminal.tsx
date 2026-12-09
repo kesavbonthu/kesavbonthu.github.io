@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AskKesavCommand } from "@/components/assistant/AskKesav";
 import styles from "./ProfileTerminal.module.css";
 
 const lines = [
@@ -100,6 +101,9 @@ export default function ProfileTerminal() {
           </p>
         );
       })}
+      <div className={styles.commandLine}>
+        <AskKesavCommand />
+      </div>
     </div>
   );
 }

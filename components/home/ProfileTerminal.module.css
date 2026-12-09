@@ -65,3 +65,9 @@
   /* Give hydration a moment, then reveal the readable fallback if scripts do not initialize. */
   .terminal[data-phase="waiting"] { animation: terminal-reveal 280ms 1s both; }
 }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .terminal:not([data-phase="complete"]) .commandLine { visibility: hidden; }
+  .terminal[data-phase="waiting"] .commandLine { animation: command-fallback 0s 5s both; }
+  @keyframes command-fallback { to { visibility: visible; } }
+}
