@@ -127,6 +127,8 @@
 .contact > .textLink { margin-top: .25rem; }
 .end, .copyright, .location { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; }
 .end { justify-content: space-between; border-top: 1px solid var(--closing-rule); padding-block: .2rem; color: var(--closing-muted); font-size: .78rem; }
+.visits { min-width: 96px; display: flex; align-items: center; min-height: 32px; }
+.visits img { width: auto; height: 20px; }
 .location { gap: 0 .55rem; }
 .credits summary { display: flex; align-items: center; cursor: pointer; min-height: 44px; }
 .credits summary:is(:hover, :focus-visible), .credits a { text-decoration: underline; text-underline-offset: .2em; color: var(--closing-ink); }

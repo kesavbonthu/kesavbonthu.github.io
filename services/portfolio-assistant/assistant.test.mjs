@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { createAssistantServer } from "./server.mjs";
-import { openAIProvider } from "./openai.mjs";
+import { offTopicMessage, openAIProvider } from "./openai.mjs";
 import { instructions } from "./knowledge.mjs";
 
 const user = (content) => ({ role: "user", content });
@@ -79,7 +79,7 @@ test("uses approved evidence and explicit uncertainty instructions for unknown f
       assert.match(instructions, /separate documented matches, transferable capabilities, and unverified requirements/);
       assert.match(instructions, /provides no team/);
       assert(!instructions.includes("test-key"));
-      const payload = `data: ${JSON.stringify({ type: "response.output_text.delta", delta: answers[index] })}\n\ndata: {"type":"response.completed"}\n\n`;
+      const payload = `data: ${JSON.stringify({ type: "response.output_text.delta", delta: "PRO" })}\n\ndata: ${JSON.stringify({ type: "response.output_text.delta", delta: `FILE\n${answers[index]}` })}\n\ndata: {"type":"response.completed"}\n\n`;
       return new Response(new ReadableStream({
         start(controller) {
           controller.enqueue(encoder.encode(payload.slice(0, 19)));
@@ -92,6 +92,25 @@ test("uses approved evidence and explicit uncertainty instructions for unknown f
     for await (const delta of provider([user(question)], new AbortController().signal)) output += delta;
     assert.equal(output, answers[index]);
   }
+});
+
+test("replaces a split off-topic marker with the fixed profile invitation", async (t) => {
+  const stream = ["OFF_", "TOPIC\nUnrelated answer", "unused text"].map((delta) =>
+    `data: ${JSON.stringify({ type: "response.output_text.delta", delta })}\n\n`).join("");
+  const provider = openAIProvider({ key: "test-key", model: "test-model", fetchImpl: async () => new Response(stream) });
+  const post = await fixture(t, provider);
+  const result = await events(await post([user("How do I bake sourdough?")]));
+  assert.deepEqual(result, [{ delta: offTopicMessage }, { sources: [] }]);
+});
+
+test("keeps unclassified model text out of the chat stream", async (t) => {
+  const stream = `data: ${JSON.stringify({ type: "response.output_text.delta", delta: "Here's a recipe." })}\n\n`;
+  const provider = openAIProvider({ key: "test-key", model: "test-model", fetchImpl: async () => new Response(stream) });
+  const post = await fixture(t, provider);
+  const result = await events(await post([user("How do I bake sourdough?")]));
+  assert.equal(result.length, 1);
+  assert.match(result[0].error, /try again/);
+  assert.equal(result[0].delta, undefined);
 });
 
 test("does not pass explicit credential extraction requests to the model", async (t) => {

@@ -120,8 +120,10 @@ export default function ApproachLoop() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [autoIndex, setAutoIndex] = useState(-1);
   const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => false);
-  const active = hovered ?? focused ?? selected;
+  const inspection = hovered ?? focused ?? selected;
+  const active = inspection ?? (reducedMotion ? null : stages[autoIndex]?.title ?? null);
   const activeStage = stages.findIndex(({ title }) => title === active);
   const activePoint = point(activeStage);
 
@@ -136,7 +138,7 @@ export default function ApproachLoop() {
     const current = diagram.current;
     if (!current) return;
     const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting);
+      setInView(entry.intersectionRatio >= .22);
       if (entry.isIntersecting) setRevealed(true);
     }, { threshold: .22 });
     observer.observe(current);
@@ -159,10 +161,37 @@ export default function ApproachLoop() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!inView || reducedMotion || inspection !== null) return;
+
+    let timer: number | undefined;
+    function schedule() {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      timer = window.setTimeout(
+        () => setAutoIndex((index) => (index + 1) % stages.length),
+        autoIndex < 0 ? 1400 : 3900,
+      );
+    }
+
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", schedule);
+    };
+  }, [autoIndex, inView, inspection, reducedMotion]);
+
+  function resumeFrom(title: string) {
+    const index = stages.findIndex((stage) => stage.title === title);
+    if (index >= 0) setAutoIndex(index);
+  }
+
   function hover(title: string, event: PointerEvent) {
     if (event.pointerType === "touch") return;
     clearTimeout(leaveTimer.current);
     setHovered(title);
+    if (!selected) resumeFrom(title);
   }
 
   function leave(event: PointerEvent) {
@@ -175,6 +204,7 @@ export default function ApproachLoop() {
     clearTimeout(leaveTimer.current);
     setHovered(null);
     setFocused(null);
+    resumeFrom(title);
     setSelected((current) => current === title ? null : title);
   }
 
@@ -182,6 +212,7 @@ export default function ApproachLoop() {
     if (event.currentTarget.matches(":focus-visible")) {
       setHovered(null);
       setFocused(title);
+      if (!selected) resumeFrom(title);
     }
   }
 
@@ -255,7 +286,7 @@ export default function ApproachLoop() {
         ))}
       </div>
 
-      <div id={panelId} className="value-engine-panel" aria-live="polite" aria-atomic="true">
+      <div id={panelId} className="value-engine-panel" aria-live={inspection ? "polite" : "off"} aria-atomic="true">
         {panels.map((panel) => {
           const current = panel.title === (active ?? panels[0].title);
           const typing = current && inView && !reducedMotion;

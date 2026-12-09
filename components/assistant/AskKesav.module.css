@@ -21,6 +21,32 @@
   font-size: .82rem;
   font-weight: 620;
 }
+.cue {
+  position: absolute;
+  inset: auto 0 calc(100% + .6rem) auto;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--portfolio-gutter));
+  padding: .55rem .75rem;
+  border-radius: 6px;
+  background: var(--assistant-accent);
+  color: #151a16;
+  font-size: .85rem;
+  visibility: hidden;
+}
+.cue::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 4px) .9rem auto auto;
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  background: inherit;
+}
+@keyframes assistant-cue {
+  0% { visibility: hidden; opacity: 0; translate: 0 8px; }
+  11%, 93% { visibility: visible; opacity: 1; translate: none; }
+  100% { visibility: hidden; opacity: 0; }
+}
 .avatar { display: block; flex: none; width: 28px; height: 28px; border-radius: 50%; }
 .command, .label {
   font-family: var(--font-geist-mono), monospace;
@@ -76,6 +102,7 @@
 .formEnd button { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem .75rem; background: var(--assistant-accent); color: #151a16; border-radius: 4px; font-size: .84rem; }
 .formEnd button:disabled { opacity: .5; cursor: default; }
 @media (prefers-reduced-motion: no-preference) {
+  .cue { animation: assistant-cue 4.8s cubic-bezier(.16,1,.3,1) 2.4s both; }
   .dialog[open] { animation: assistant-in 260ms cubic-bezier(.2,.75,.3,1) both; }
   @keyframes assistant-in { from { opacity: .35; translate: 24px 0; } to { opacity: 1; translate: 0; } }
 }

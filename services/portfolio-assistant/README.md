@@ -6,7 +6,7 @@ The GitHub Pages frontend remains a static Next.js export. This separately hoste
 
 Use Node.js 24 or later. Copy `services/portfolio-assistant/env.example` to `.env.local` if it does not exist, then set `OPENAI_API_KEY` locally. Git ignores this file. Start the backend with `npm run assistant` and the frontend with `npm run dev`.
 
-Run `npm run test:assistant` to exercise the HTTP and model-adapter behavior with a simulated model. With the real backend running, `npm run smoke:assistant` makes four model requests covering a verified metric, a follow-up, an unknown fact, and a job-description comparison. It also verifies the backend’s explicit credential-extraction refusal. Run it against another deployment with `npm run smoke:assistant -- https://your-backend.example/chat`. For an alternate approved origin, set `ASSISTANT_SMOKE_ORIGIN` in the shell.
+Run `npm run test:assistant` to exercise the HTTP and model-adapter behavior with a simulated model. With the real backend running, `npm run smoke:assistant` makes six model requests covering a verified metric, a follow-up, an unknown fact, a job-description comparison, and two out-of-scope questions. It also verifies the backend’s explicit credential-extraction refusal. Run it against another deployment with `npm run smoke:assistant -- https://your-backend.example/chat`. For an alternate approved origin, set `ASSISTANT_SMOKE_ORIGIN` in the shell.
 
 ## Production handoff
 
@@ -16,7 +16,7 @@ The static site uses the public Vercel endpoint on `kesavbonthu.github.io`. For 
 
 The service caps request size, history, concurrent generations, upload time, generation time, and model output. Its in-memory rate limits apply per process. The daily limit defaults to 300 requests and can be set with `ASSISTANT_DAILY_REQUEST_LIMIT`. Set limits at the hosting edge as well if using multiple replicas or a public ingress. Clear-conversation discards the in-memory browser history. The service does not write conversation logs or request model-side response storage. Model provider data handling still applies.
 
-The approved context combines the curated records in `knowledge.json` with the existing public project and work-history data. Review new content before adding facts. The assistant renders only sources from this library. Revalidate responses against the live model before publishing.
+The approved context combines the curated records in `knowledge.json` with the existing public project and work-history data. The model assesses the latest question in conversational context during the same request. The backend returns a fixed invitation for out-of-scope questions and streams profile answers with approved sources. Review new content before adding facts and revalidate responses against the live model before publishing.
 
 ## Vercel deployment
 
