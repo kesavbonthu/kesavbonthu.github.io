@@ -79,6 +79,7 @@ function validSource(value: unknown): value is Source {
 export default function AskKesav({ children }: { children: ReactNode }) {
   const url = useSyncExternalStore(subscribeEndpoint, browserEndpoint, publicEndpoint);
   const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
@@ -193,17 +194,23 @@ export default function AskKesav({ children }: { children: ReactNode }) {
   const busy = turns.at(-1)?.status === "working";
   const last = turns.at(-1);
   const minimize = () => setOpen(false);
+  function openAssistant() {
+    setHasOpened(true);
+    setOpen(true);
+  }
+
   function close() {
     request.current?.abort();
     setOpen(false);
   }
 
   return (
-    <OpenAssistant.Provider value={url ? () => setOpen(true) : null}>
+    <OpenAssistant.Provider value={url ? openAssistant : null}>
       {children}
       {url && <>
-        <button className={styles.trigger} onClick={() => setOpen(true)} type="button" aria-haspopup="dialog">
+        <button className={styles.trigger} onClick={openAssistant} type="button" aria-haspopup="dialog">
           <AssistantAvatar /> Ask Kesav AI
+          {!hasOpened && <span className={styles.cue} aria-hidden="true">Ask about my work</span>}
         </button>
         <dialog ref={dialog} className={styles.dialog} aria-labelledby="ask-kesav-title"
           data-lenis-prevent onCancel={close}>
