@@ -132,7 +132,7 @@ export const projects: Project[] = [
     role: "Developed the workflow to streamline everyday inbox management.",
     metrics: [],
     tags: ["AI agents", "Workflow automation"],
-    appUrl: "https://inbox-assistant-kesav.kesavb.chatgpt.site/",
+    appUrl: "https://inbox-assistant-delta.vercel.app/",
   },
 ];
 
