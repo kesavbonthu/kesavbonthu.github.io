@@ -1,6 +1,7 @@
 import { type Project } from "@/data/projects";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import CompanyLogo from "@/components/experience/CompanyLogo";
 
 interface ProjectCardProps {
   project: Project;
@@ -13,7 +14,7 @@ export default function ProjectCard({ project, featured = false, heading: Headin
     <Link href={`/projects/${project.slug}/`} className={featured ? "work-entry work-entry-featured" : "work-entry"}>
       <div className="work-entry-copy">
         <Heading className="work-entry-title">{project.title}</Heading>
-        {project.company && <p className="work-company">{project.company}</p>}
+        {project.company && <div className="project-company-logo"><CompanyLogo company={project.company} /></div>}
         <p className="work-summary">{project.summary}</p>
         <ul className="work-tags" aria-label="Topics">
           {project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}

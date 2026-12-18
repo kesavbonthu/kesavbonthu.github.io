@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { featuredCaseStudySlugs, projects } from "@/data/projects";
+import CompanyLogo from "@/components/experience/CompanyLogo";
+import { projects } from "@/data/projects";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -25,9 +26,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { caseStudy } = project;
   const backLink = !project.company
     ? { href: "/#ai-projects", label: "Personal projects" }
-    : featuredCaseStudySlugs.has(slug)
-      ? { href: "/#projects", label: "Case studies" }
-      : { href: "/projects/", label: "More projects" };
+    : { href: "/#projects", label: "Case studies" };
 
   return (
     <article className="portfolio-container case-study">
@@ -36,8 +35,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         {backLink.label}
       </Link>
       <header>
-        {project.company && <p className="work-company">{project.company}</p>}
         <h1 className="section-heading">{project.title}</h1>
+        {project.company && <div className="project-company-logo"><CompanyLogo company={project.company} /></div>}
         <p className="work-summary">{project.summary}</p>
       </header>
       {project.metrics.length > 0 && (

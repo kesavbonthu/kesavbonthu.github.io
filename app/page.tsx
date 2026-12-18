@@ -7,7 +7,7 @@ import ApproachLoop from "@/components/home/ApproachLoop";
 import InboxPreview from "@/components/home/InboxPreview";
 import ProfessionalJourney from "@/components/home/ProfessionalJourney";
 import ProjectCard from "@/components/projects/ProjectCard";
-import { featuredCaseStudies, projects, type Project } from "@/data/projects";
+import { caseStudies, projects, type Project } from "@/data/projects";
 
 function Section({ id, label, subtitle, children }: { id: string; label: string; subtitle: string; children: ReactNode }) {
   return (
@@ -49,12 +49,7 @@ export default function Home() {
       </ScrollScene>
       <Section id="projects" label="Case studies" subtitle="Platforms, applied AI, and workflow automation.">
         <div className="work-list">
-          {featuredCaseStudies.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
-        </div>
-        <div className="mt-6 flex justify-end">
-          <Link href="/projects/" className="hero-action hero-action-secondary">
-            More projects <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+          {caseStudies.map((project, index) => <ProjectCard key={project.slug} project={project} featured={index === 0} />)}
         </div>
       </Section>
       <Section id="about" label="The Product Value Engine" subtitle="Start with the customer. Build for value.">
