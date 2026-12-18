@@ -34,7 +34,7 @@ test("streams a normal answer and serves only approved source links", async (t) 
   });
   const result = await events(await post([user("What has Kesav launched?")]));
   assert.equal(result.length, 3);
-  assert.deepEqual(result.at(-1).sources, [{ title: "Unified Commodities Trading Platform", href: "/projects/citi-trading-platform/" }]);
+  assert.deepEqual(result.at(-1).sources, [{ title: "Trading Platform", href: "/projects/citi-trading-platform/" }]);
 });
 
 test("preserves bounded context for follow-up questions", async (t) => {
@@ -54,7 +54,7 @@ test("normalizes bare citation groups into approved source markers", async (t) =
   const result = await events(await post([user("What platforms did Kesav own?")]));
   assert.deepEqual(result.at(-1), {
     answer: "Platform ownership [source:citi-trading-platform].",
-    sources: [{ title: "Unified Commodities Trading Platform", href: "/projects/citi-trading-platform/" }],
+    sources: [{ title: "Trading Platform", href: "/projects/citi-trading-platform/" }],
   });
 });
 

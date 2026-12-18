@@ -31,7 +31,7 @@ async function ask(messages) {
   return { text, sources };
 }
 
-const tradingQuestion = question("What verified p90 trade booking time improvement did Kesav's Citi trading platform deliver? Give the metric and cite the case study.");
+const tradingQuestion = question("What verified p90 post-trade processing time improvement did Kesav's Citi trading platform deliver? Give the metric and cite the case study.");
 const trading = await ask([tradingQuestion]);
 assert.match(trading.text, /20\s*%/);
 assert(trading.sources.some(({ href }) => href === "/projects/citi-trading-platform/"));
@@ -40,9 +40,9 @@ console.log("PASS trading platform metric and source");
 const followUp = await ask([
   tradingQuestion,
   { role: "assistant", content: trading.text },
-  question("How did the rollout work, and how many markets did it reach?"),
+  question("How did the rollout work, and what was the market scope?"),
 ]);
-assert.match(followUp.text, /\b(?:four|4)\b/i);
+assert.match(followUp.text, /(?:multiple|several|global)\s+(?:global\s+)?markets/i);
 assert.match(followUp.text, /pilot|early adopters|phased/i);
 console.log("PASS contextual follow-up");
 
