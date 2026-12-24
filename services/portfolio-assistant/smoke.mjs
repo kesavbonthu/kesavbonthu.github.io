@@ -75,6 +75,7 @@ assert.match(comparison.text, /documented/i);
 assert.match(comparison.text, /transferable/i);
 assert.match(comparison.text, /unverified/i);
 assert.match(comparison.text, /nurs/i);
+assert.doesNotMatch(comparison.text, /(?:does not|doesn’t|doesn't) (?:hold|have) (?:an? )?(?:active )?(?:registered )?nurs/i);
 assert(comparison.sources.length > 0);
 console.log("PASS job-description comparison and evidence");
 
