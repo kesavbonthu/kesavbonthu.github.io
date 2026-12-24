@@ -7,12 +7,12 @@ import { assetPath } from "@/lib/asset-path";
 import styles from "./AskKesav.module.css";
 
 const examples = [
-  "What products has Kesav launched?",
-  "Tell me about his AI experience.",
-  "How technical is Kesav as a Product Manager?",
-  "What are his biggest professional achievements?",
-  "Is Kesav a good fit for my team?",
-  "Compare his experience against a job description.",
+  "What roles is Kesav a good fit for?",
+  "What is Kesav’s professional background?",
+  "What are Kesav’s strongest skills?",
+  "Where is Kesav based?",
+  "Does Kesav need visa sponsorship?",
+  "How does Kesav match this job description?",
 ];
 const maxQuestion = 6000;
 const productionHost = "kesavbonthu.github.io";

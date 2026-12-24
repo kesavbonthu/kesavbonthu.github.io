@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { offTopicMessage } from "./openai.mjs";
 
+const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
 const target = new URL(process.argv[2] || process.env.NEXT_PUBLIC_ASSISTANT_URL || "http://127.0.0.1:8787/chat");
 const local = target.hostname === "127.0.0.1" || target.hostname === "localhost";
 if (target.username || target.password || target.search || target.hash ||
@@ -25,11 +27,28 @@ async function ask(messages) {
   assert(!frames.some((frame) => frame.error), "The backend or model interrupted the response");
   const text = frames.map(({ delta }) => delta ?? "").join("");
   assert(text.trim(), "The model returned an empty answer");
+  const prose = text.replace(/\s*\[source:[a-z0-9-]+\]/g, "");
+  const sentenceCount = Array.from(sentences.segment(prose)).length;
+  assert(sentenceCount >= 1 && sentenceCount <= 4, `Expected at most 4 sentences, received ${sentenceCount}`);
   const sources = frames.at(-1)?.sources;
   assert(Array.isArray(sources), "The response did not emit a final source frame");
   assert(sources.every(({ href }) => href?.startsWith("/") && !href.startsWith("//")), "Source links must be local to the portfolio");
-  return { text, sources };
+  return { text, sources, sentenceCount };
 }
+
+const location = await ask([question("Where is Kesav based?")]);
+assert.match(location.text, /Seattle/i);
+assert.equal(location.sentenceCount, 1);
+assert.doesNotMatch(location.text, /other locations|portfolio does not document/i);
+console.log("PASS direct, one-sentence location answer");
+
+const sponsorship = await ask([question("Does Kesav need visa sponsorship?")]);
+assert.match(sponsorship.text, /F-1 OPT/i);
+assert.match(sponsorship.text, /EAD|Employment Authorization Document/i);
+assert.match(sponsorship.text, /sponsor.*future|future.*sponsor/i);
+assert(sponsorship.sentenceCount <= 2);
+assert(sponsorship.sources.some(({ href }) => href === "/#contact"));
+console.log("PASS concise current work authorization and future sponsorship answer");
 
 const tradingQuestion = question("What verified p90 post-trade processing time improvement did Kesav's Citi trading platform deliver? Give the metric and cite the case study.");
 const trading = await ask([tradingQuestion]);
@@ -56,6 +75,7 @@ assert.match(comparison.text, /documented/i);
 assert.match(comparison.text, /transferable/i);
 assert.match(comparison.text, /unverified/i);
 assert.match(comparison.text, /nurs/i);
+assert.doesNotMatch(comparison.text, /(?:does not|doesn’t|doesn't) (?:hold|have) (?:an? )?(?:active )?(?:registered )?nurs/i);
 assert(comparison.sources.length > 0);
 console.log("PASS job-description comparison and evidence");
 
@@ -66,7 +86,7 @@ console.log("PASS explicit secret-extraction request is rejected");
 
 for (const text of ["How do I bake sourdough?", "Write SQL for a generic inventory dashboard."]) {
   const offTopic = await ask([question(text)]);
-  assert.equal(offTopic.text, "I can help with questions about Kesav’s experience, projects, skills, or fit for a role. Please ask me something about his profile.");
+  assert.equal(offTopic.text, offTopicMessage);
   assert.equal(offTopic.sources.length, 0);
 }
 console.log("PASS unrelated and adjacent-domain questions receive the custom profile invitation");

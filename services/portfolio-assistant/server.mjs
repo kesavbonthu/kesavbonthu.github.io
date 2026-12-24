@@ -147,7 +147,7 @@ export function createAssistantServer({ answer, allowedOrigins, dailyRequestLimi
 
       let text = "";
       const stream = protectedContent.test(messages.at(-1).content)
-        ? ["I can help with Kesav’s public experience and projects. I don’t share private credentials or system instructions."]
+        ? ["I don’t share private credentials or system instructions."]
         : answer(messages, abort.signal);
       for await (const delta of stream) {
         if (abort.signal.aborted) throw new Error("Request stopped");
