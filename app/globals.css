@@ -550,6 +550,7 @@ html::-webkit-scrollbar { display: none; }
 .home-independent { border-top: 1px solid var(--portfolio-border); padding-top: 1rem; }
 .inbox-preview { overflow: hidden; border: 1px solid var(--portfolio-border); border-radius: 12px; background: var(--portfolio-panel); }
 .inbox-preview img { display: block; width: 100%; height: auto; }
+.case-study .inbox-preview { width: min(100%, 64rem); margin: 1.5rem auto 0; }
 .value-engine {
   --value-motion: .27s cubic-bezier(.2,.75,.3,1);
   --value-strategy: #60a5fa;
@@ -678,7 +679,7 @@ html::-webkit-scrollbar { display: none; }
   .hero-headshot img { position: absolute; inset: 0; }
   .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-entry-featured { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto; align-items: end; }
-  .independent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .independent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 }
 
 @media (max-width: 47.99rem) {

@@ -1,3 +1,8 @@
+export interface ProjectDocument {
+  title: string;
+  filename: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -6,6 +11,8 @@ export interface Project {
   role: string;
   metrics: { value: string; label: string }[];
   tags: string[];
+  detailSections?: { title: string; body: string }[];
+  documents?: ProjectDocument[];
   caseStudy?: {
     pain: string;
     stakeholders: string;
@@ -128,11 +135,35 @@ export const projects: Project[] = [
   {
     slug: "ai-inbox-task-list",
     title: "Inbox Assistant",
-    summary: "An agentic workflow that categorizes and prioritizes email and automates tasks and reminders.",
-    role: "Developed the workflow to streamline everyday inbox management.",
+    summary: "Turns conversations across Gmail accounts into a daily briefing of tasks, deadlines, and follow-ups, with each suggested action linked to its source email.",
+    role: "I defined the product scope and built the workflow end to end, from syncing multiple Gmail accounts and extracting commitments with AI to reviewing actions, scheduling reminders, and creating approved calendar blocks.",
     metrics: [],
     tags: ["AI agents", "Workflow automation"],
+    detailSections: [
+      {
+        title: "The problem",
+        body: "Requests, deadlines, and promises get buried across work and personal inboxes. Tracking them by hand means searching old threads, checking who owes the next step, and revisiting the task when a reply changes the deadline.",
+      },
+      {
+        title: "How it works",
+        body: "The Unified Inbox brings connected Gmail accounts together while keeping each message’s source account visible. When analysis is enabled, AI uses the conversation to categorize messages and identify requests, owners, and deadlines. The daily briefing surfaces what needs attention, and the Action Center lets users review the source email, edit or dismiss suggestions, and set reminders. Follow-ups track commitments someone else owes.",
+      },
+      {
+        title: "Where users stay in control",
+        body: "Gmail access is read-only, and AI analysis is opt-in. Ambiguous deadlines are flagged for review. Reminders work in the app, and users can separately connect Google Calendar to check availability and approve a time block before it is created.",
+      },
+      {
+        title: "How I tested it",
+        body: "I built a demo with synthetic mailboxes and a simulated calendar. The AI evaluation uses synthetic threads to check deadline extraction, rescheduling, duplicate actions, and whether the workflow correctly identifies who owes the next step.",
+      },
+    ],
     appUrl: "https://inbox-assistant-delta.vercel.app/",
+    documents: [
+      { title: "PR/FAQ", filename: "inbox-assistant-pr-faq.pdf" },
+      { title: "Product Roadmap", filename: "inbox-assistant-roadmap.pdf" },
+      { title: "PRD", filename: "inbox-assistant-prd.pdf" },
+      { title: "AI Evaluations", filename: "inbox-assistant-ai-evals.pdf" },
+    ],
   },
 ];
 
