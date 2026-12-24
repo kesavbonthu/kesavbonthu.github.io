@@ -1,6 +1,6 @@
 import { instructions } from "./knowledge.mjs";
 
-export const offTopicMessage = "I can help with questions about Kesav’s experience, projects, skills, or fit for a role. Please ask me something about his profile.";
+export const offTopicMessage = "Please ask about Kesav’s experience, projects, skills, or fit for a role.";
 
 export function openAIProvider({ key, model, fetchImpl = fetch }) {
   return async function* answer(messages, signal) {
