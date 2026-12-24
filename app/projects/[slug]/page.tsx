@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import CompanyLogo from "@/components/experience/CompanyLogo";
+import InboxPreview from "@/components/home/InboxPreview";
+import ProjectDocuments from "@/components/projects/ProjectDocuments";
 import { projects } from "@/data/projects";
 
 interface Props {
@@ -38,6 +40,8 @@ export default async function ProjectDetailPage({ params }: Props) {
         <h1 className="section-heading">{project.title}</h1>
         {project.company && <div className="project-company-logo"><CompanyLogo company={project.company} /></div>}
         <p className="work-summary">{project.summary}</p>
+        {project.slug === "ai-inbox-task-list" && <InboxPreview />}
+        {project.documents && <ProjectDocuments documents={project.documents} heading="h2" />}
       </header>
       {project.metrics.length > 0 && (
         <dl className="work-metrics case-metrics">
@@ -59,6 +63,12 @@ export default async function ProjectDetailPage({ params }: Props) {
           <p className="work-summary"><strong className="font-semibold text-[color:var(--portfolio-ink)]">Stakeholders</strong> · {caseStudy.stakeholders}</p>
         )}
       </section>
+      {project.detailSections?.map(({ title, body }) => (
+        <section key={title}>
+          <h2 className="text-xl font-semibold">{title}</h2>
+          <p className="work-summary">{body}</p>
+        </section>
+      ))}
       {caseStudy && (
         <>
           <section>

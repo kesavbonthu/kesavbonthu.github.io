@@ -7,6 +7,7 @@ import ApproachLoop from "@/components/home/ApproachLoop";
 import InboxPreview from "@/components/home/InboxPreview";
 import ProfessionalJourney from "@/components/home/ProfessionalJourney";
 import ProjectCard from "@/components/projects/ProjectCard";
+import ProjectDocuments from "@/components/projects/ProjectDocuments";
 import { caseStudies, projects, type Project } from "@/data/projects";
 
 function Section({ id, label, subtitle, children }: { id: string; label: string; subtitle: string; children: ReactNode }) {
@@ -27,7 +28,7 @@ function Section({ id, label, subtitle, children }: { id: string; label: string;
 
 function CompactProject({ project }: { project: Project }) {
   return (
-    <article className="home-independent flex h-full flex-col">
+    <article className="home-independent flex flex-col">
       {project.company && <p className="section-eyebrow">{project.company}</p>}
       <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-[color:var(--portfolio-muted)]">{project.summary}</p>
@@ -35,6 +36,7 @@ function CompactProject({ project }: { project: Project }) {
         <Link href={`/projects/${project.slug}/`} className="inline-flex items-center gap-2 py-2">Explore case study <ArrowUpRight size={16} aria-hidden="true" /></Link>
         {project.appUrl && <a href={project.appUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} app (opens in a new tab)`} className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--portfolio-border)] px-3 py-2">Open app <ArrowUpRight size={16} aria-hidden="true" /></a>}
       </div>
+      {project.documents && <ProjectDocuments documents={project.documents} heading="h4" />}
     </article>
   );
 }
