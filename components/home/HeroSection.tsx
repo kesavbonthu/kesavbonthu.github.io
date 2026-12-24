@@ -26,8 +26,8 @@ export default function HeroSection() {
           </div>
           <div className="hero-headshot">
             <img
-              width={360}
-              height={420}
+              width={1216}
+              height={1294}
               fetchPriority="high"
               src={assetPath("/kesav-headshot.jpeg")}
               alt="Portrait of Kesav Bonthu"
