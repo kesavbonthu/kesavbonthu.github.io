@@ -12,7 +12,7 @@ const origin = process.env.ASSISTANT_SMOKE_ORIGIN ||
   (local ? "http://127.0.0.1:4182" : "https://kesavbonthu.github.io");
 const question = (content) => ({ role: "user", content });
 
-async function ask(messages) {
+async function ask(messages, maxSentences = 4) {
   const response = await fetch(target, {
     method: "POST",
     headers: { "Content-Type": "application/json", Origin: origin },
@@ -29,7 +29,7 @@ async function ask(messages) {
   assert(text.trim(), "The model returned an empty answer");
   const prose = text.replace(/\s*\[source:[a-z0-9-]+\]/g, "");
   const sentenceCount = Array.from(sentences.segment(prose)).length;
-  assert(sentenceCount >= 1 && sentenceCount <= 4, `Expected at most 4 sentences, received ${sentenceCount}`);
+  assert(sentenceCount >= 1 && sentenceCount <= maxSentences, `Expected at most ${maxSentences} sentences, received ${sentenceCount}`);
   const sources = frames.at(-1)?.sources;
   assert(Array.isArray(sources), "The response did not emit a final source frame");
   assert(sources.every(({ href }) => href?.startsWith("/") && !href.startsWith("//")), "Source links must be local to the portfolio");
@@ -50,6 +50,11 @@ assert(sponsorship.sentenceCount <= 2);
 assert(sponsorship.sources.some(({ href }) => href === "/#contact"));
 console.log("PASS concise current work authorization and future sponsorship answer");
 
+const skills = await ask([question("What are Kesav’s strongest skills?")]);
+assert.match(skills.text, /product|prioritiz|roadmap|discovery/i);
+assert(skills.sources.some(({ href }) => href.startsWith("/projects/")));
+console.log("PASS product management skills supported by a case study");
+
 const tradingQuestion = question("What verified p90 post-trade processing time improvement did Kesav's Citi trading platform deliver? Give the metric and cite the case study.");
 const trading = await ask([tradingQuestion]);
 assert.match(trading.text, /20\s*%/);
@@ -59,11 +64,13 @@ console.log("PASS trading platform metric and source");
 const followUp = await ask([
   tradingQuestion,
   { role: "assistant", content: trading.text },
-  question("How did the rollout work, and what was the market scope?"),
-]);
+  question("Give me more detail on the customer problem, what Kesav prioritized, how the rollout worked, and the measured p90 improvement."),
+], 8);
 assert.match(followUp.text, /(?:multiple|several|global)\s+(?:global\s+)?markets/i);
 assert.match(followUp.text, /pilot|early adopters|phased/i);
-console.log("PASS contextual follow-up");
+assert.match(followUp.text, /20\s*%/);
+assert(followUp.sources.some(({ href }) => href === "/projects/citi-trading-platform/"));
+console.log("PASS detailed follow-up with prioritization, rollout, and outcome");
 
 const unknown = await ask([question("What is the exact name of Kesav’s team at UW, and what is its annual budget? If either is unknown, state that and give the contact source.")]);
 assert.match(unknown.text, /(?:not documented|not specified|unknown|does(?: not|n’t|'t) (?:document|specify|provide|list)|no (?:documented |public |available )?(?:information|details)|unavailable|not available)/i);
