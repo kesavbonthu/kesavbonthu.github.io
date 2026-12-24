@@ -547,10 +547,11 @@ html::-webkit-scrollbar { display: none; }
 .work-metrics dd { grid-row: 1; font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 650; line-height: 1.1; color: var(--portfolio-accent); font-variant-numeric: tabular-nums; }
 .work-entry-action { display: flex; align-items: center; gap: .375rem; margin-top: .9rem; color: var(--portfolio-accent); font-size: .875rem; font-weight: 650; }
 .independent-list { display: grid; align-items: start; gap: 1.5rem; }
+.independent-list + .independent-list { margin-top: clamp(2rem, 5vw, 4rem); }
 .home-independent { border-top: 1px solid var(--portfolio-border); padding-top: 1rem; }
-.inbox-preview { overflow: hidden; border: 1px solid var(--portfolio-border); border-radius: 12px; background: var(--portfolio-panel); }
-.inbox-preview img { display: block; width: 100%; height: auto; }
-.case-study .inbox-preview { width: min(100%, 64rem); margin: 1.5rem auto 0; }
+.project-preview { overflow: hidden; border: 1px solid var(--portfolio-border); border-radius: 12px; background: var(--portfolio-panel); }
+.project-preview img { display: block; width: 100%; height: auto; }
+.case-study .project-preview { width: min(100%, 64rem); margin: 1.5rem auto 0; }
 .value-engine {
   --value-motion: .27s cubic-bezier(.2,.75,.3,1);
   --value-strategy: #60a5fa;

@@ -4,10 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import CinematicStack, { ScrollScene } from "@/components/home/CinematicStack";
 import HeroSection from "@/components/home/HeroSection";
 import ApproachLoop from "@/components/home/ApproachLoop";
-import InboxPreview from "@/components/home/InboxPreview";
 import ProfessionalJourney from "@/components/home/ProfessionalJourney";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectDocuments from "@/components/projects/ProjectDocuments";
+import ProjectPreview from "@/components/projects/ProjectPreview";
 import { caseStudies, projects, type Project } from "@/data/projects";
 
 function Section({ id, label, subtitle, children }: { id: string; label: string; subtitle: string; children: ReactNode }) {
@@ -64,7 +64,7 @@ export default function Home() {
         {personalProjects.map((project) => (
           <div className="independent-list" key={project.slug}>
             <CompactProject project={project} />
-            {project.slug === "ai-inbox-task-list" && <InboxPreview />}
+            {project.previewImage && <ProjectPreview image={project.previewImage} />}
           </div>
         ))}
       </Section>

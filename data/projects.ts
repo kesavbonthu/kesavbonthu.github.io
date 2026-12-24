@@ -3,6 +3,13 @@ export interface ProjectDocument {
   filename: string;
 }
 
+export interface ProjectPreviewImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -13,6 +20,7 @@ export interface Project {
   tags: string[];
   detailSections?: { title: string; body: string }[];
   documents?: ProjectDocument[];
+  previewImage?: ProjectPreviewImage;
   caseStudy?: {
     pain: string;
     stakeholders: string;
@@ -158,11 +166,56 @@ export const projects: Project[] = [
       },
     ],
     appUrl: "https://inbox-assistant-delta.vercel.app/",
+    previewImage: {
+      src: "/inbox-assistant-preview.png",
+      alt: "Inbox Assistant with navigation on the left, the Unified Inbox in the center, and recommended actions on the right",
+      width: 6836,
+      height: 3808,
+    },
     documents: [
       { title: "PR/FAQ", filename: "inbox-assistant-pr-faq.pdf" },
       { title: "Product Roadmap", filename: "inbox-assistant-roadmap.pdf" },
       { title: "PRD", filename: "inbox-assistant-prd.pdf" },
       { title: "AI Evaluations", filename: "inbox-assistant-ai-evals.pdf" },
+    ],
+  },
+  {
+    slug: "genesis-expiry-waste-management",
+    title: "Genesis Expiry & Waste Management",
+    summary: "An inventory operations prototype that shows which stock is at risk of expiring and helps teams decide whether to transfer, return, or use it before it becomes waste.",
+    role: "I built an interactive prototype to explore how inventory operators and finance teams could prioritize expiry risk, review recommended actions, and track the value recovered.",
+    metrics: [],
+    tags: ["Product prototyping", "Inventory operations", "Decision support"],
+    appUrl: "https://genesis-expiry-waste-agent.vercel.app/",
+    documents: [
+      { title: "PR/FAQ", filename: "genesis-pr-faq.pdf" },
+      { title: "Product Roadmap", filename: "genesis-roadmap.pdf" },
+      { title: "PRD", filename: "genesis-prd.pdf" },
+      { title: "Evaluations", filename: "genesis-evaluations.pdf" },
+    ],
+    previewImage: {
+      src: "/genesis-expiry-preview.png",
+      alt: "Genesis Expiry Risk Command dashboard with batch filters and a heatmap of inventory value at risk by site and expiry window",
+      width: 1440,
+      height: 900,
+    },
+    detailSections: [
+      {
+        title: "The problem",
+        body: "An expiry date tells an inventory team when a batch becomes unusable. To decide what to act on first, teams also need to know how much value is at risk, whether the site can use the stock in time, and whether a transfer or vendor return is still feasible.",
+      },
+      {
+        title: "Prioritizing inventory risk",
+        body: "The command center shows value at risk by site and expiry window. Operators can filter by client, region, expiry, and risk level, then inspect individual batches. The dashboard uses sample rankings. A separate scoring utility illustrates how time to expiry, inventory value, expected usage, excess stock, and vendor return windows could inform those rankings.",
+      },
+      {
+        title: "Turning risk into action",
+        body: "The action queue lets operators review and approve or reject recommendations. The redistribution planner shows potential transfers between sites so teams can assess feasibility before moving stock. These workflows keep the final decision with the operator.",
+      },
+      {
+        title: "Measuring potential impact",
+        body: "The finance view illustrates how teams could track loss avoided and value recovered alongside inventory exposure. The dashboard and figures use sample data to demonstrate the workflow.",
+      },
     ],
   },
 ];

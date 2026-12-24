@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import CompanyLogo from "@/components/experience/CompanyLogo";
-import InboxPreview from "@/components/home/InboxPreview";
 import ProjectDocuments from "@/components/projects/ProjectDocuments";
+import ProjectPreview from "@/components/projects/ProjectPreview";
 import { projects } from "@/data/projects";
 
 interface Props {
@@ -40,7 +40,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <h1 className="section-heading">{project.title}</h1>
         {project.company && <div className="project-company-logo"><CompanyLogo company={project.company} /></div>}
         <p className="work-summary">{project.summary}</p>
-        {project.slug === "ai-inbox-task-list" && <InboxPreview />}
+        {project.previewImage && <ProjectPreview image={project.previewImage} />}
         {project.documents && <ProjectDocuments documents={project.documents} heading="h2" />}
       </header>
       {project.metrics.length > 0 && (
