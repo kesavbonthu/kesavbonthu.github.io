@@ -61,8 +61,8 @@ export function AskKesavCommand() {
   const open = useContext(OpenAssistant);
   if (!open) return null;
 
-  return <button className={styles.command} type="button" onClick={open} aria-haspopup="dialog">
-    <AssistantAvatar /> $ ask_kesav_ai <ArrowUpRight size={14} aria-hidden="true" />
+  return <button className={styles.command} type="button" onClick={open} aria-haspopup="dialog" aria-label="Ask Kesav">
+    <AssistantAvatar /> $ ask_kesav <ArrowUpRight size={14} aria-hidden="true" />
   </button>;
 }
 
@@ -209,7 +209,7 @@ export default function AskKesav({ children }: { children: ReactNode }) {
       {children}
       {url && <>
         <button className={styles.trigger} onClick={openAssistant} type="button" aria-haspopup="dialog">
-          <AssistantAvatar /> Ask Kesav AI
+          <AssistantAvatar /> Ask Kesav
           {!hasOpened && <span className={styles.cue} aria-hidden="true">Ask about my work</span>}
         </button>
         <dialog ref={dialog} className={styles.dialog} aria-labelledby="ask-kesav-title"
@@ -218,7 +218,7 @@ export default function AskKesav({ children }: { children: ReactNode }) {
             <div className={styles.identity}>
               <AssistantAvatar />
               <div>
-                <h2 id="ask-kesav-title">Ask Kesav AI</h2>
+                <h2 id="ask-kesav-title">Ask Kesav</h2>
                 <p>AI-powered portfolio assistant</p>
               </div>
             </div>
@@ -243,7 +243,7 @@ export default function AskKesav({ children }: { children: ReactNode }) {
               <article className={styles.turn} key={index}>
                 <p className={styles.label}>You</p>
                 <p className={styles.message}>{question}</p>
-                <p className={styles.label}>Ask Kesav AI</p>
+                <p className={styles.label}>Ask Kesav</p>
                 <p className={styles.message}>{plainText(answer) || (status === "working" ? "Thinking…" : "Response stopped.")}</p>
                 {status === "stopped" && answer && <p className={styles.note}>Response stopped.</p>}
                 {sources.length > 0 && <ul className={styles.sources} aria-label="Supporting portfolio sources">

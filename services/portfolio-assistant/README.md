@@ -1,4 +1,4 @@
-# Ask Kesav AI
+# Ask Kesav
 
 The GitHub Pages frontend remains a static Next.js export. This separately hosted Node.js service owns the model credentials and streams responses to the portfolio.
 
