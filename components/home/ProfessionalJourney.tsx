@@ -5,34 +5,40 @@ import styles from "./ProfessionalJourney.module.css";
 
 const milestones = [
   {
-    title: "Bachelors — IITM",
+    title: "B.Tech — IIT Madras",
     organization: "IIT Madras",
-    role: "Bachelors",
+    role: "B.Tech",
+    period: "2014–2018",
   },
   {
-    title: "Citi — Software Engineer",
+    title: "Citi — Software Engineer, Markets Technology",
     organization: "Citi",
     role: "Software Engineer",
+    period: "Aug 2018 – Aug 2020",
   },
   {
-    title: "Citi — Product Manager",
+    title: "Citi — Technical Product Manager, Markets Technology",
     organization: "Citi",
-    role: "Product Manager",
+    role: "Technical Product Manager",
+    period: "Aug 2020 – Jul 2024",
   },
   {
     title: "MBA — UW Foster",
     organization: "UW Foster",
     role: "MBA",
+    period: "2024–2026",
   },
   {
-    title: "AI Product Manager — EndoMD Health",
+    title: "AI Product Manager Intern — EndoMD Health",
     organization: "EndoMD Health",
-    role: "AI Product Manager",
+    role: "AI Product Manager Intern",
+    period: "Jun–Aug 2025",
   },
   {
     title: "Product Manager — UW (Present)",
     organization: "UW",
     role: "Product Manager · Present",
+    period: "",
   },
 ];
 
@@ -210,7 +216,7 @@ export default function ProfessionalJourney() {
           </g>
         </svg>
         <div className={styles.milestones} role="group" aria-label="Career milestones">
-          {milestones.map(({ title, organization, role }, index) => (
+          {milestones.map(({ title, organization, role, period }, index) => (
             <button
               key={title}
               type="button"
@@ -218,7 +224,7 @@ export default function ProfessionalJourney() {
               className={styles.milestone}
               style={{ left: `${points[index].x / width * 100}%`, top: `${points[index].y / height * 100}%` }}
               data-state={stateAt(index)}
-              aria-label={`${index + 1}. ${title}`}
+              aria-label={`${index + 1}. ${title}${period ? `, ${period}` : ""}`}
               aria-pressed={selected === index}
               onFocus={(event) => {
                 if (event.currentTarget.matches(":focus-visible")) {
@@ -235,6 +241,7 @@ export default function ProfessionalJourney() {
             >
               <span className={styles.organization}>{organization}</span>
               <span className={styles.role}>{role}</span>
+              {period && <span className={styles.role}>{period}</span>}
             </button>
           ))}
         </div>
