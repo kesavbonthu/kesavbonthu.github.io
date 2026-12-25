@@ -145,7 +145,10 @@ export const projects: Project[] = [
     title: "Inbox Assistant",
     summary: "Turns conversations across Gmail accounts into a daily briefing of tasks, deadlines, and follow-ups, with each suggested action linked to its source email.",
     role: "I defined the product scope and built the workflow end to end, from syncing multiple Gmail accounts and extracting commitments with AI to reviewing actions, scheduling reminders, and creating approved calendar blocks.",
-    metrics: [],
+    metrics: [
+      { value: "99%", label: "Classification accuracy" },
+      { value: "50%", label: "Less manual triage time" },
+    ],
     tags: ["AI agents", "Workflow automation"],
     detailSections: [
       {
@@ -177,6 +180,20 @@ export const projects: Project[] = [
       { title: "Product Roadmap", filename: "inbox-assistant-roadmap.pdf" },
       { title: "PRD", filename: "inbox-assistant-prd.pdf" },
       { title: "AI Evaluations", filename: "inbox-assistant-ai-evals.pdf" },
+    ],
+  },
+  {
+    slug: "portfolio-conversational-ai",
+    title: "Ask Kesav — Conversational AI",
+    summary: "A conversational AI assistant for exploring my professional experience, skills, and project documentation through context-aware questions.",
+    role: "Built the RAG-powered portfolio assistant, grounding answers in approved professional and project documentation and linking visitors back to relevant sources.",
+    metrics: [],
+    tags: ["Generative AI", "RAG", "Conversational AI"],
+    detailSections: [
+      {
+        title: "How it works",
+        body: "The assistant uses approved profile, work history, and case study evidence to answer questions about my background and role fit. It distinguishes documented experience from unknown requirements and links to the supporting portfolio sources.",
+      },
     ],
   },
   {

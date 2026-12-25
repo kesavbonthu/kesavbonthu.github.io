@@ -4,8 +4,8 @@ export const resumeSkills = [
     skills: [
       "Product Strategy", "Roadmapping", "0-to-1 Product Development", "Product Discovery",
       "User Research", "Product Lifecycle Management", "Prioritization & Trade-offs", "Product Analytics",
-      "A/B Testing", "OKRs", "KPIs", "PRDs", "Product Specs", "Cross-Functional Leadership",
-      "Stakeholder Management", "Go-to-Market Strategy", "Agile/Scrum", "Workflow Automation",
+      "OKRs", "KPIs", "PRDs", "Product Specs", "Cross-Functional Leadership",
+      "Stakeholder Management", "Go-to-Market Strategy", "Agile/Scrum",
     ],
   },
   {
